@@ -319,7 +319,7 @@ class TextGrid:
                             wrt(12, 'text = ', c[2].replace('"', '""'), '"{}"')
                     elif tier.tier_type == 'TextTier':
                         wrt(8, u'points: size = ', len(tier.intervals), '{:d}')
-                        for i, c in enumerate(tier.get_intervals()):
+                        for i, c in enumerate(tier.get_intervals(True)):
                             wrt(8, 'points [{:d}]:'.format(i+1), None)
                             wrt(12, 'number = ', c[0], '{:f}')
                             wrt(12, 'mark = ', c[1].replace('"', '""'), '"{}"')
