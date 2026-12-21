@@ -263,3 +263,18 @@ def test_to_file(codec, tmp_path):
     # Binary mode
     tg.to_file(tempf, mode='b')
     TextGrid(tempf)
+
+
+@pytest.mark.parametrize('mode', ['normal', 'short', 'binary'])
+def test_to_file_sorts_points(mode, tmp_path):
+    tg = TextGrid(xmax=10)
+    tier = tg.add_tier('points', tier_type='TextTier')
+    tier.add_point(3, 'c')
+    tier.add_point(1, 'a')
+    tier.add_point(2, 'b')
+
+    tempf = str(tmp_path / 'test')
+    tg.to_file(tempf, mode=mode)
+
+    points = list(TextGrid(tempf).get_tier('points').get_intervals())
+    assert points == [(1.0, 'a'), (2.0, 'b'), (3.0, 'c')]
